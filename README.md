@@ -6,6 +6,18 @@ The Service Request Management System is a full-stack web application designed t
 
 Users can submit service requests, track their progress, and manage request statuses through a centralized platform.
 
+## Live Demo
+
+The application is deployed and available online:
+
+- **Frontend:** https://visionroot-service-request-frontend.vercel.app/
+- **Backend API:** https://visionroot-service-request-backend.vercel.app/
+- **API Health Check:** https://visionroot-service-request-backend.vercel.app/api/health
+
+The production frontend communicates with the backend API, which uses a Neon-hosted PostgreSQL database for persistent storage.
+
+> This is a training project. The production demo does not currently include authentication or role-based access control. Please do not submit sensitive or confidential information.
+
 ## Project Objectives
 
 - Provide a centralized platform for service request management.
@@ -18,7 +30,8 @@ Users can submit service requests, track their progress, and manage request stat
 
 - Frontend: Next.js 16, React, TypeScript and Tailwind CSS
 - Backend: Express.js and TypeScript
-- Database: PostgreSQL
+- Database: PostgreSQL (Neon for the deployed environment)
+- Hosting: Vercel (frontend and backend)
 
 ## MVP Features
 
@@ -216,6 +229,7 @@ Daily development logs, reports and screenshots are maintained in the `evidence/
     |-- .env.example
     |-- .gitignore
     |-- README.md
+
 ## Development Progress
 
 - [x] Day 01: Project requirements and MVP scope documentation
@@ -227,12 +241,12 @@ Daily development logs, reports and screenshots are maintained in the `evidence/
 - [x] Day 07: Frontend and backend integration with manual verification
 - [x] Day 08: Backend automated testing, PostgreSQL manual integration verification and evidence documentation
 - [x] Day 09: Security review, environment configuration, deployment verification and known-limitations documentation
-- [x] Day 10: Final backend/frontend verification, PostgreSQL API checks, browser-based functional verification, automated testing and local production-mode runtime verification
+- [x] Day 10: Final backend/frontend verification, PostgreSQL API checks, browser-based functional verification, automated testing and production deployment verification
 - [ ] Final handover: Remaining supervisor confirmations, security scanning and production-readiness checks
 
 ## Project Status
 
-The Day 01–10 development activities and core MVP implementation have been completed. The frontend and backend are integrated, with PostgreSQL providing persistent service request storage. Local production-mode runtime verification was also completed on 27 November 2026. The application has not been publicly deployed.
+The Day 01–10 development activities and core MVP implementation have been completed. The frontend and backend are publicly deployed on Vercel, with Neon PostgreSQL providing persistent service request storage. Production request creation, retrieval, status updates and refresh persistence were manually verified on 29 November 2026.
 
 ### Verification Completed
 
@@ -243,7 +257,8 @@ The Day 01–10 development activities and core MVP implementation have been com
 - Frontend TypeScript checks and Next.js production build completed successfully; static page generation passed 5/5.
 - PostgreSQL repository integration test passed: 1/1 using the dedicated `visionroot_test_db` database.
 - PostgreSQL-backed API workflows and browser-based frontend workflows were manually verified and documented.
-- Request creation, retrieval, status filtering and status updates were verified.
+- Production API request retrieval returned HTTP 200.
+- Production request creation, details retrieval, status updates (Open, In Progress, Resolved and Closed), dashboard counter updates and refresh persistence were manually verified.
 
 ### Known Verification Notes
 
@@ -251,9 +266,9 @@ The Day 01–10 development activities and core MVP implementation have been com
 
 ### Outstanding Items
 
-- Browser end-to-end tests.
+- Browser end-to-end automated tests.
 - Full historical secret scanning.
-- Public production deployment and production-readiness approval.
+- Production-readiness approval.
 - Authentication and role-based access control.
 - Supervisor confirmation of business-level status transition rules.
 - Database migration framework and clean-environment deployment verification.
